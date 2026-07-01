@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiskLens</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">RiskLens</div>
+
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#">About</a>
+            <a href="#">Docs</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <h1>RiskLens</h1>
+
+        <p>
+            AI-Powered Portfolio Risk Analytics
+        </p>
+
+        <form method="POST">
+
+            <input
+    type="text"
+    name="tickers"
+    placeholder="AAPL, MSFT, TSLA"
+    required>
+
+            <button type="submit">
+                Analyze
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="features">
+
+        <div class="card">
+            <h3>📈 Portfolio Analytics</h3>
+            <p>
+                Analyze portfolio returns, performance and historical trends.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚠️ Risk Metrics</h3>
+            <p>
+                Calculate Value at Risk (VaR) and Expected Shortfall.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎲 Monte Carlo</h3>
+            <p>
+                Run future price simulations using stochastic models.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Insights</h3>
+            <p>
+                Generate intelligent portfolio risk observations.
+            </p>
+        </div>
+
+    </section>
+
+    {% if result %}
+
+<section class="results">
+
+    <h2>{{ result.ticker }} Analysis</h2>
+
+    <div class="result-grid">
+
+        <div class="result-card">
+            <h3>Current Price</h3>
+            <p>${{ result.price }}</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Volatility</h3>
+            <p>{{ result.volatility }}%</p>
+        </div>
+
+        <div class="result-card">
+            <h3>VaR (95%)</h3>
+            <p>{{ result.var }}%</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Expected Shortfall</h3>
+            <p>{{ result.es }}%</p>
+        </div>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h2>📈 Price History</h2>
+
+        {{ result.chart | safe }}
+
+    </div>
+    <div class="chart-card">
+
+        <h2>🎲 Monte Carlo Forecast</h2>
+    
+        <div class="result-grid">
+    
+            <div class="result-card">
+                <h3>Expected Price</h3>
+                <p>${{ result.expected_price }}</p>
+            </div>
+    
+            <div class="result-card">
+                <h3>Best Case</h3>
+                <p>${{ result.best_case }}</p>
+            </div>
+    
+            <div class="result-card">
+                <h3>Worst Case</h3>
+                <p>${{ result.worst_case }}</p>
+            </div>
+    
+        </div>
+    
+        <br><br>
+    
+        {{ result.mc_chart | safe }}
+    
+    </div>
+
+</section>     
+
+{% endif %}
+
+<div class="chart-card">
+
+    <h2>🤖 AI Risk Insight</h2>
+
+    <div class="result-card">
+
+        <p style="font-size:18px; line-height:1.8; white-space: pre-line;">
+            {{ result.insight }}
+        </p>
+
+    </div>
+
+</div>
+<button>Download Report</button>
+</body>
+
+</html>
